@@ -43,10 +43,4 @@ public/img/         foreningens fotos fra det nuværende site
 
 Farver ligger som CSS-variabler øverst i `global.css` (`--blue`, `--navy`, `--sand` …) og har både lys og mørk variant.
 
-## Næste skridt mod et rigtigt site
 
-1. **Login og data:** erstat `src/lib/store.ts` med Supabase (EU-region). Tabeller: `members`, `activities`, `notices`, med Row Level Security pr. rolle (medlem, instruktør, bestyrelse). Login med `supabase.auth.signInWithOAuth` (Google, Microsoft/Azure, Apple) og mail-link (`signInWithOtp`).
-2. **Beskyt sider:** `/medlemmer` og `/bestyrelse` skal kræve login. Det kræver enten en Astro-adapter (fx Cloudflare) til server-side tjek, eller at siderne kun henter data, når brugeren er logget ind.
-3. **Indhold:** bestyrelsen kan allerede rette priser, tekster, adresser, tider, bestyrelse, aktiviteter og medlemmer på `/bestyrelse` (gemmes pt. kun i browseren). Når Supabase er på plads, gemmes `Site`-objektet fra `src/data/site.ts` i en tabel i stedet.
-4. **Kontaktformular:** send via en serverfunktion med spamfilter (fx Cloudflare Turnstile).
-5. **Hosting:** Cloudflare Pages (gratis til en forening), eller containeren her på egen server.
