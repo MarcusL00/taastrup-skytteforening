@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import EventList from "../components/EventList.tsx";
+---
+<Layout title="Kalender" active="/kalender">
+  <PageHero title="Kalender" image="/img/bane.jpg">
+    <p>Alt der sker på banerne. Rødt betyder tilmelding. <span class="ant">Eksempeldata</span></p>
+  </PageHero>
+  <section class="band"><div class="in">
+    <EventList client:load filters />
+  </div></section>
+</Layout>

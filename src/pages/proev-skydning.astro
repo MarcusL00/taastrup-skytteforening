@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { LiveText, Steps, ScheduleCards, PriceTables } from "../components/Live.tsx";
+---
+<Layout title="Prøv skydning" active="/proev-skydning">
+  <PageHero title="Prøv at skyde" image="/img/bord.jpg">
+    <p><LiveText name="proevHero" client:load /></p>
+  </PageHero>
+  <section class="band"><div class="in two">
+    <div>
+      <h2>Sådan kommer du i gang</h2>
+      <Steps client:load />
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,1fr);align-content:start">
+      <ScheduleCards client:load />
+    </div>
+  </div></section>
+  <section class="band evs"><div class="in two">
+    <PriceTables client:load />
+  </div></section>
+</Layout>

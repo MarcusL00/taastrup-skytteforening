@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  image: string;
+  text?: string;
+}
+const { title, image, text } = Astro.props;
+---
+<div class="ph band" style={`background-image:url(${image})`}>
+  <div class="in">
+    <h1>{title}</h1>
+    {text && <p>{text}</p>}
+    <slot />
+  </div>
+</div>

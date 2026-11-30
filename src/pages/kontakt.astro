@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactForm from "../components/ContactForm.tsx";
+import { LiveText, ContactTable } from "../components/Live.tsx";
+---
+<Layout title="Kontakt" active="/kontakt">
+  <section class="band"><div class="in two">
+    <div>
+      <h1>Kontakt os</h1>
+      <p class="lede"><LiveText name="contactLede" client:load /></p>
+      <ContactForm client:visible />
+    </div>
+    <div>
+      <div class="photo" style="aspect-ratio:800/356"><img src="/img/klubhus.jpg" alt="Klubhuset på Snubbekorsvej" /></div>
+      <ContactTable client:load />
+    </div>
+  </div></section>
+</Layout>

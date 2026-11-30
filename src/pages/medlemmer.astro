@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+const status = [
+  ["Kontingent 2026", "Betalt", true],
+  ["Skydelederprøve", "Bestået", true],
+  ["Grovpistol", "Godkendt", true],
+  ["200 m riffelbane", "Mangler", false],
+] as const;
+const links = [
+  ["Skydning for medlemmer", "Åbningstider og regler for egen træning."],
+  ["Skydelederprøve", "DGI's skydelederuddannelse, krav for 25 m."],
+  ["Grovpistol og grovriffel", "Sådan bliver du godkendt."],
+  ["200 m riffelbane", "Regler og godkendelse."],
+  ["Sikkerhed", "Baneregler, instruktioner og vejledninger."],
+  ["Fællesskab", "Lukket Facebook-gruppe og forum."],
+];
+---
+<Layout title="Medlemsområde" active="/log-ind">
+  <div class="ph band" style="background-image:url(/img/hero.jpg)"><div class="in two" style="align-items:center">
+    <div><h1>Hej Morten</h1><p>Alt du skal bruge som medlem, samlet ét sted i stedet for tolv menupunkter. <span class="ant">Eksempel</span></p></div>
+    <div class="status">
+      {status.map(([l, v, ok]) => <div class="st"><span>{l}</span><span class={ok ? "ok" : "no"}>{v}</span></div>)}
+    </div>
+  </div></div>
+  <section class="band"><div class="in">
+    <h2>Skydning og godkendelser</h2>
+    <div class="grid">
+      {links.map(([t, p]) => <div class="card"><h3>{t}</h3><p>{p}</p></div>)}
+    </div>
+    <h2 style="margin-top:56px">Træning</h2>
+    <div class="two">
+      <div class="card"><span class="tag">Hver anden mandag</span><h3>Holdtræning med instruktør</h3><p>16.30–18.00 på Snubbekorsvej. Vendeanlæg med duelskiver, hurtigskydning 5 skud på 10 sekunder, aftræk og vejrtrækning. .22 og grovpistol, ingen tilmelding.</p></div>
+      <div class="card"><span class="tag r">Pause</span><h3>Konkurrencetræning onsdag</h3><p>Midlertidigt sat på pause. DGI's finpistolprogram og DSF's 25 m kombipistol, .22 eller grov.</p></div>
+    </div>
+  </div></section>
+</Layout>

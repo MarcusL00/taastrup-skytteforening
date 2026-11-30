@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import BoardKpi from "../components/BoardKpi.tsx";
+import BoardTools from "../components/BoardTools.tsx";
+---
+<Layout title="Bestyrelse" active="/log-ind">
+  <PageHero title="God aften, Peter" image="/img/klubhus.jpg">
+    <p>Du er logget ind som formand. Ændringer her ses med det samme på forsiden og i kalenderen. <span class="ant">Eksempeldata</span></p>
+    <BoardKpi client:load />
+  </PageHero>
+  <BoardTools client:load />
+  <section class="band evs"><div class="in">
+    <h2>Hvem må hvad</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>Medlem</th><th>Instruktør</th><th>Bestyrelse</th></tr>
+      <tr><td>Se medlemsområde</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Registrere godkendelser</td><td></td><td>✓</td><td>✓</td></tr>
+      <tr><td>Aktiviteter og driftsbesked</td><td></td><td></td><td>✓</td></tr>
+      <tr><td>Priser, tekster, adresser og bestyrelse</td><td></td><td></td><td>✓</td></tr>
+      <tr><td>Medlemsliste og betalinger</td><td></td><td></td><td>✓</td></tr>
+    </table></div>
+    <p class="note">Instruktør-rollen er et forslag, så trænere kan registrere godkendelser uden at se økonomi.</p>
+  </div></section>
+</Layout>

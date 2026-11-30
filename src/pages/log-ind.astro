@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+const security = [
+  "Alt over HTTPS, også billeder og links",
+  "Login via Google, Microsoft, Apple eller mail-link",
+  "Totrinsbekræftelse for bestyrelse og webmaster",
+  "Roller: medlem, instruktør, bestyrelse",
+  "Moderne spamfilter på kontaktformularen",
+  "Automatiske opdateringer og backup",
+  "Medlemsdata kun for dem der skal bruge dem (GDPR)",
+];
+---
+<Layout title="Log ind" active="/log-ind">
+  <section class="band"><div class="in two">
+    <div>
+      <h1>Log ind <span class="ant">Forslag</span></h1>
+      <p class="lede">Ingen ny adgangskode. Brug en konto du allerede har, så gemmer foreningen ingen kodeord.</p>
+      <!-- TODO: kobl knapperne til Supabase Auth: supabase.auth.signInWithOAuth({ provider: "google" | "azure" | "apple" }) og signInWithOtp({ email }) -->
+      <div class="oauth">
+        <a href="/medlemmer">Fortsæt med Google</a>
+        <a href="/medlemmer">Fortsæt med Microsoft</a>
+        <a href="/medlemmer">Fortsæt med Apple</a>
+        <a class="pri" href="/medlemmer">Send mig et login-link på mail</a>
+      </div>
+      <p class="note">I skitsen fører knapperne til medlemsområdet. Kun e-mails på medlemslisten kan logge ind. <a href="/bestyrelse"><b>Prøv som bestyrelsesmedlem</b></a></p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:30px">Sikkerhed på det nye site</h2>
+      <div class="status">
+        {security.map((s) => <div class="st"><span>{s}</span><span class="ok">Nyt</span></div>)}
+      </div>
+    </div>
+  </div></section>
+</Layout>

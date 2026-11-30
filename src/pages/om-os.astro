@@ -1,0 +1,21 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { LiveText, AboutBoard, AboutHistory } from "../components/Live.tsx";
+---
+<Layout title="Om os" active="/om-os">
+  <PageHero title="Om foreningen" image="/img/klubhus.jpg">
+    <p><LiveText name="aboutHero" client:load /></p>
+  </PageHero>
+  <section class="band"><div class="in two">
+    <div>
+      <h2>Bestyrelsen</h2>
+      <AboutBoard client:load />
+    </div>
+    <div>
+      <h2>Historien</h2>
+      <div class="photo" style="aspect-ratio:740/564"><img src="/img/historie.jpg" alt="Gammelt holdbillede af skytter med rifler" /></div>
+      <AboutHistory client:load />
+    </div>
+  </div></section>
+</Layout>
