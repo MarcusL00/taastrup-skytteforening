@@ -34,7 +34,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .btn.light{background:#fff;color:var(--navy)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 /* hero */
-.hero{position:relative;color:#fff;background:#1a1a14 url(/img/hero.jpg) 50% 60%/cover no-repeat;min-height:min(86svh,760px);display:flex;align-items:flex-end}
+.hero{position:relative;color:#fff;background:#1a1a14 var(--hero-img) 50% 60%/cover no-repeat;min-height:min(86svh,760px);display:flex;align-items:flex-end}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,21,48,.15) 0%,rgba(10,21,48,.25) 40%,rgba(10,21,48,.92) 100%),linear-gradient(90deg,rgba(10,21,48,.7),transparent 65%)}
 .hero .in{position:relative;width:100%;padding-bottom:110px}
 .hero p{color:#dfe6f7;font-size:clamp(17px,1.6vw,21px);max-width:44ch}
