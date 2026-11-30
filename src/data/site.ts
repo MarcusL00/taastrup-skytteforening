@@ -33,6 +33,9 @@ export const textFields = [
   { key: "priceNote", group: "Andre sider", label: "Prøv skydning: note under priserne", area: true },
   { key: "aboutHero", group: "Andre sider", label: "Om os: tekst øverst", area: true },
   { key: "contactLede", group: "Andre sider", label: "Kontakt: tekst øverst", area: true },
+  { key: "joinHero", group: "Andre sider", label: "Bliv medlem: tekst øverst", area: true },
+  { key: "joinButton", group: "Andre sider", label: "Bliv medlem: knaptekst" },
+  { key: "joinNote", group: "Andre sider", label: "Bliv medlem: note under kontingent", area: true },
 ] as const;
 
 export type TextKey = (typeof textFields)[number]["key"];
@@ -44,6 +47,7 @@ export type Site = {
   fees: Row[];
   schedule: Slot[];
   steps: Step[];
+  joinSteps: Step[];
   ranges: Range[];
   board: Person[];
   history: Milestone[];
@@ -70,6 +74,9 @@ export const defaultSite: Site = {
     priceNote: "Priserne er fra det nuværende site, som ikke viser hvornår de er fra.",
     aboutHero: "Dannet i 1871. Taastrups næstældste forening, kun overgået af Taastrup & Omegns Fugleskydnings Selskab fra 1859.",
     contactLede: "Hører du ikke fra os inden for et par dage, så skriv til formand@taastrup-skytteforening.dk.",
+    joinHero: "Har du prøvet at skyde op til tre gange? Så er du klar til at blive medlem. Her er hele vejen på ét sted.",
+    joinButton: "Skriv til kassereren",
+    joinNote: "Kontingentet følger kalenderåret.",
   },
   trialPrices: [
     { label: "Prøveskydning inkl. lån af pistol og 50 stk. .22", price: "210 kr." },
@@ -91,6 +98,12 @@ export const defaultSite: Site = {
     { title: "Skriv til os", text: "Pistol: nyeskytter@taastrup-skytteforening.dk\nRiffel: instruktoer@taastrup-skytteforening.dk" },
     { title: "Mød op med legitimation", text: "Pas, kørekort eller kommune-ID og sygesikringsbevis. Vi låner dig våben og høreværn." },
     { title: "Meld dig ind", text: "Efter højst tre gæstebesøg. Kontingentet følger kalenderåret." },
+  ],
+  joinSteps: [
+    { title: "Prøv at skyde op til tre gange", text: "Som gæst sammen med en instruktør. Efter højst tre besøg melder du dig ind." },
+    { title: "Skriv til kassereren", text: "Send en mail til kassereren, at du gerne vil være medlem. Skriv dit navn og hvilken gren du skyder." },
+    { title: "Betal kontingent", text: "Du får besked om, hvordan du betaler. Kontingentet følger kalenderåret." },
+    { title: "Du er medlem", text: "Du får adgang til medlemsområdet og kan skyde, når banerne er åbne." },
   ],
   ranges: structuredClone(ranges),
   board: structuredClone(board),

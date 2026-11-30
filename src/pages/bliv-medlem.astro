@@ -1,0 +1,20 @@
+---
+import { url } from "../lib/url";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { LiveText, JoinSteps, JoinFees } from "../components/Live.tsx";
+---
+<Layout title="Bliv medlem" active="/bliv-medlem">
+  <PageHero title="Bliv medlem" image={url("/img/klubhus.jpg")}>
+    <p><LiveText name="joinHero" client:load /></p>
+  </PageHero>
+  <section class="band"><div class="in two">
+    <div>
+      <h2>Sådan bliver du medlem</h2>
+      <JoinSteps client:load />
+    </div>
+    <div style="align-self:start">
+      <JoinFees client:load />
+    </div>
+  </div></section>
+</Layout>

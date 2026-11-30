@@ -148,3 +148,26 @@ export function ContactTable() {
     </>
   );
 }
+
+export function JoinSteps() {
+  const { joinSteps } = useStore().site;
+  return (
+    <ol className="steps">
+      {joinSteps.map((s, i) => <li key={i}><div><h3>{s.title}</h3><p>{lines(s.text)}</p></div></li>)}
+    </ol>
+  );
+}
+
+export function JoinFees() {
+  const { fees, texts, club } = useStore().site;
+  return (
+    <div className="card">
+      <h2 style={{ fontSize: 30 }}>Kontingent</h2>
+      <div className="scroll"><table><tbody>
+        {fees.map((r, i) => <tr key={i}><td>{r.label}</td><td className="n">{r.price}</td></tr>)}
+      </tbody></table></div>
+      {texts.joinNote && <p className="note">{texts.joinNote}</p>}
+      <div className="btns"><a className="btn" href={`mailto:kasserer@${club.domain}`}>{texts.joinButton}</a></div>
+    </div>
+  );
+}

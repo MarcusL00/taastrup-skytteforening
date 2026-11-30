@@ -9,7 +9,7 @@ import { Editor, ListEditor, Text } from "./Editing";
 /** Bestyrelsens redigering: stort set alt på sitet kan ændres herfra. */
 
 const TABS = [
-  "Driftsbesked", "Aktiviteter", "Medlemmer", "Priser", "Prøv-siden",
+  "Driftsbesked", "Aktiviteter", "Medlemmer", "Priser", "Prøv-siden", "Bliv medlem",
   "Forsiden", "Foreningen", "Bestyrelse og historie", "Sikkerhedskopi",
 ] as const;
 type Tab = (typeof TABS)[number];
@@ -28,6 +28,7 @@ export default function BoardTools() {
         {tab === "Medlemmer" && <MembersTab />}
         {tab === "Priser" && <PricesTab />}
         {tab === "Prøv-siden" && <TrialTab />}
+        {tab === "Bliv medlem" && <JoinTab />}
         {tab === "Forsiden" && <HomeTab />}
         {tab === "Foreningen" && <ClubTab />}
         {tab === "Bestyrelse og historie" && <PeopleTab />}
@@ -165,6 +166,34 @@ function TrialTab() {
               blank={() => ({ title: "", text: "" })}
               fields={[{ k: "title", label: "Overskrift", wide: true }, { k: "text", label: "Tekst", type: "area" }]} />
           </div>
+        </div>
+      )}
+    </Editor>
+  );
+}
+
+function JoinTab() {
+  const { site, setSite, resetSite } = useStore();
+  const value = { joinSteps: site.joinSteps, joinHero: site.texts.joinHero, joinButton: site.texts.joinButton, joinNote: site.texts.joinNote };
+  return (
+    <Editor title="Bliv medlem" help="Siden for dem, der har prøvet at skyde og vil melde sig ind. Kontingentsatserne rettes under Priser. Knappen sender en mail til kasserer@ på foreningens domæne."
+      value={value}
+      onSave={(d) => setSite({ joinSteps: d.joinSteps, texts: { ...site.texts, joinHero: d.joinHero, joinButton: d.joinButton, joinNote: d.joinNote } })}
+      onReset={() => resetSite(["joinSteps"])}>
+      {(d, set) => (
+        <div style={{ display: "grid", gap: 22 }}>
+          <Text label="Tekst øverst på siden" value={d.joinHero} onChange={(v) => set({ ...d, joinHero: v })} area />
+          <div>
+            <h3>Trin</h3>
+            <ListEditor items={d.joinSteps} onChange={(x) => set({ ...d, joinSteps: x })} addLabel="Nyt trin" itemName={(s) => s.title}
+              blank={() => ({ title: "", text: "" })}
+              fields={[{ k: "title", label: "Overskrift", wide: true }, { k: "text", label: "Tekst", type: "area" }]} />
+          </div>
+          <div className="ed-grid">
+            <Text label="Knaptekst" value={d.joinButton} onChange={(v) => set({ ...d, joinButton: v })} />
+            <Text label="Note under kontingent" value={d.joinNote} onChange={(v) => set({ ...d, joinNote: v })} />
+          </div>
+          <p className="note" style={{ margin: 0 }}>Se resultatet på <a href={url("/bliv-medlem")}>Bliv medlem</a>.</p>
         </div>
       )}
     </Editor>
