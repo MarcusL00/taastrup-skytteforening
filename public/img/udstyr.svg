@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 1000 1100" role="img" aria-labelledby="t d">
   <title id="t">Udstyr du låner</title>
-  <desc id="d">Enkel sort-hvid stregtegning af en pistol, høreværn og patroner.</desc>
-  <rect x="-100" y="-100" width="1000" height="1100" fill="#fff"/>
-  <g fill="#fff" stroke="#23262b" stroke-linecap="round" stroke-linejoin="round">
+  <desc id="d">Enkel stregtegning af en pistol, høreværn og patroner.</desc>
+  <rect x="-100" y="-100" width="1000" height="1100" fill="#101c3a"/>
+  <g fill="#101c3a" stroke="#eef1f8" stroke-linecap="round" stroke-linejoin="round">
 
     <!-- pistol -->
-    <g transform="translate(400 300) scale(.6) translate(-500 -290)" stroke-width="7.5">
+    <g transform="translate(400 330) scale(.62) translate(-500 -290)" stroke-width="7.5">
       <!-- hammer -->
       <path d="M144 52 C122 32 90 34 80 52 C74 68 94 80 112 74 C128 72 134 84 126 102"/>
       <!-- ramme og greb i ét -->
@@ -32,7 +32,7 @@
     </g>
 
     <!-- høreværn -->
-    <g transform="translate(200 690) scale(.8) translate(-205 -553)" stroke-width="7">
+    <g transform="translate(259 650) scale(.95) translate(-205 -553)" stroke-width="7">
       <path d="M118 604 C118 442 292 442 292 604" fill="none"/>
       <rect x="84" y="548" width="68" height="116" rx="32"/>
       <rect x="258" y="548" width="68" height="116" rx="32"/>
@@ -40,7 +40,7 @@
     </g>
 
     <!-- patroner -->
-    <g transform="translate(410 690) scale(.8) translate(-1 -752)" stroke-width="7">
+    <g transform="translate(434 656) scale(.95) translate(-1 -752)" stroke-width="7">
       <g id="p">
         <path d="M1 798 V782 Q1 764 12 752 Q23 764 23 782 V798 Z"/>
         <rect x="1" y="798" width="22" height="58" rx="3"/>
