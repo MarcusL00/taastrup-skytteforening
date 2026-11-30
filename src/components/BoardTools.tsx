@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent } from "react";
+import { url } from "../lib/url";
 import { useStore } from "../lib/store";
 import { textFields, type Site } from "../data/site";
 import type { Activity } from "../data/events";
@@ -47,7 +48,7 @@ function NoticeTab() {
           <label className="ed-check"><input type="checkbox" checked={d.on} onChange={(e) => set({ ...d, on: e.target.checked })} /> Vis beskeden på forsiden</label>
           <Text label="Overskrift" value={d.title} onChange={(v) => set({ ...d, title: v })} />
           <Text label="Besked" value={d.body} onChange={(v) => set({ ...d, body: v })} area />
-          <p className="note" style={{ margin: 0 }}>Se resultatet på <a href="/">forsiden</a>.</p>
+          <p className="note" style={{ margin: 0 }}>Se resultatet på <a href={url("/")}>forsiden</a>.</p>
         </div>
       )}
     </Editor>
@@ -129,7 +130,7 @@ function PricesTab() {
               <div style={{ gridColumn: "1 / -1" }}><Text label="Note under priserne (tom = ingen note)" value={d.priceNote} onChange={(v) => set({ ...d, priceNote: v })} area /></div>
             </div>
           </div>
-          <p className="note" style={{ margin: 0 }}>Se resultatet på <a href="/proev-skydning">Prøv skydning</a>.</p>
+          <p className="note" style={{ margin: 0 }}>Se resultatet på <a href={url("/proev-skydning")}>Prøv skydning</a>.</p>
         </div>
       )}
     </Editor>

@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/ContactForm.tsx";
 import { LiveText, ContactTable } from "../components/Live.tsx";
@@ -11,7 +12,7 @@ import { LiveText, ContactTable } from "../components/Live.tsx";
       <ContactForm client:visible />
     </div>
     <div>
-      <div class="photo" style="aspect-ratio:800/356"><img src="/img/klubhus.jpg" alt="Klubhuset på Snubbekorsvej" /></div>
+      <div class="photo" style="aspect-ratio:800/356"><img src={url("/img/klubhus.jpg")} alt="Klubhuset på Snubbekorsvej" /></div>
       <ContactTable client:load />
     </div>
   </div></section>

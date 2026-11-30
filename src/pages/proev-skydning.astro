@@ -1,10 +1,11 @@
 ---
+import { url } from "../lib/url";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import { LiveText, Steps, ScheduleCards, PriceTables } from "../components/Live.tsx";
 ---
 <Layout title="Prøv skydning" active="/proev-skydning">
-  <PageHero title="Prøv at skyde" image="/img/bord.jpg">
+  <PageHero title="Prøv at skyde" image={url("/img/bord.jpg")}>
     <p><LiveText name="proevHero" client:load /></p>
   </PageHero>
   <section class="band"><div class="in two">

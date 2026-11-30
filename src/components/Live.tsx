@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { url } from "../lib/url";
 import { useStore } from "../lib/store";
 import type { TextKey } from "../data/site";
 
@@ -24,11 +25,11 @@ export function FooterCols() {
     <>
       <div>
         <b className="disp" style={{ fontSize: 24, color: "#fff" }}>{club.name}</b><br />Pistol, revolver og riffel siden {club.founded}
-        <div className="photo"><img src="/img/klubhus.jpg" alt="Klubhuset på Snubbekorsvej" /></div>
+        <div className="photo"><img src={url("/img/klubhus.jpg")} alt="Klubhuset på Snubbekorsvej" /></div>
       </div>
       <div><b style={{ color: "#fff" }}>Udendørs</b><br />{club.outdoor.address}<br />{club.outdoor.city}<br />{club.outdoor.ranges}</div>
       <div><b style={{ color: "#fff" }}>Indendørs</b><br />{club.indoor.address}<br />{club.indoor.city}<br />{club.indoor.ranges}</div>
-      <div><b style={{ color: "#fff" }}>Genveje</b><br /><a href="/proev-skydning">Prøv skydning</a><br /><a href="/kontakt">Kontakt</a><br /><a href="/log-ind">Medlemslogin</a><br />CVR {club.cvr}</div>
+      <div><b style={{ color: "#fff" }}>Genveje</b><br /><a href={url("/proev-skydning")}>Prøv skydning</a><br /><a href={url("/kontakt")}>Kontakt</a><br /><a href={url("/log-ind")}>Medlemslogin</a><br />CVR {club.cvr}</div>
     </>
   );
 }

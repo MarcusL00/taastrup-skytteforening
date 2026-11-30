@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import Layout from "../layouts/Layout.astro";
 const status = [
   ["Kontingent 2026", "Betalt", true],
@@ -16,7 +17,7 @@ const links = [
 ];
 ---
 <Layout title="Medlemsområde" active="/log-ind">
-  <div class="ph band" style="background-image:url(/img/hero.jpg)"><div class="in two" style="align-items:center">
+  <div class="ph band" style={`background-image:url(${url("/img/hero.jpg")})`}><div class="in two" style="align-items:center">
     <div><h1>Hej Morten</h1><p>Alt du skal bruge som medlem, samlet ét sted i stedet for tolv menupunkter. <span class="ant">Eksempel</span></p></div>
     <div class="status">
       {status.map(([l, v, ok]) => <div class="st"><span>{l}</span><span class={ok ? "ok" : "no"}>{v}</span></div>)}

@@ -1,11 +1,12 @@
 ---
+import { url } from "../lib/url";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import BoardKpi from "../components/BoardKpi.tsx";
 import BoardTools from "../components/BoardTools.tsx";
 ---
 <Layout title="Bestyrelse" active="/log-ind">
-  <PageHero title="God aften, Peter" image="/img/klubhus.jpg">
+  <PageHero title="God aften, Peter" image={url("/img/klubhus.jpg")}>
     <p>Du er logget ind som formand. Ændringer her ses med det samme på forsiden og i kalenderen. <span class="ant">Eksempeldata</span></p>
     <BoardKpi client:load />
   </PageHero>

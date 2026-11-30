@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import Layout from "../layouts/Layout.astro";
 const security = [
   "Alt over HTTPS, også billeder og links",
@@ -17,12 +18,12 @@ const security = [
       <p class="lede">Ingen ny adgangskode. Brug en konto du allerede har, så gemmer foreningen ingen kodeord.</p>
       <!-- TODO: kobl knapperne til Supabase Auth: supabase.auth.signInWithOAuth({ provider: "google" | "azure" | "apple" }) og signInWithOtp({ email }) -->
       <div class="oauth">
-        <a href="/medlemmer">Fortsæt med Google</a>
-        <a href="/medlemmer">Fortsæt med Microsoft</a>
-        <a href="/medlemmer">Fortsæt med Apple</a>
-        <a class="pri" href="/medlemmer">Send mig et login-link på mail</a>
+        <a href={url("/medlemmer")}>Fortsæt med Google</a>
+        <a href={url("/medlemmer")}>Fortsæt med Microsoft</a>
+        <a href={url("/medlemmer")}>Fortsæt med Apple</a>
+        <a class="pri" href={url("/medlemmer")}>Send mig et login-link på mail</a>
       </div>
-      <p class="note">I skitsen fører knapperne til medlemsområdet. Kun e-mails på medlemslisten kan logge ind. <a href="/bestyrelse"><b>Prøv som bestyrelsesmedlem</b></a></p>
+      <p class="note">I skitsen fører knapperne til medlemsområdet. Kun e-mails på medlemslisten kan logge ind. <a href={url("/bestyrelse")}><b>Prøv som bestyrelsesmedlem</b></a></p>
     </div>
     <div class="card">
       <h2 style="font-size:30px">Sikkerhed på det nye site</h2>
