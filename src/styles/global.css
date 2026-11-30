@@ -42,8 +42,8 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .notice[hidden]{display:none}
 .strip{position:relative;z-index:2;margin-top:-72px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .strip .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-radius:20px;box-shadow:0 1px 0 var(--line),0 18px 40px -20px rgba(10,21,48,.35);border:1px solid var(--line)}
-.strip .in>div{padding:22px 26px}
-.strip .in>div+div{border-left:1px solid var(--line)}
+.strip .in>div,.strip .in>astro-island>div{padding:22px 26px}
+.strip .in>div+div,.strip .in>astro-island>div{border-left:1px solid var(--line)}
 .k{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:4px}
 .v{font-family:Archivo,sans-serif;font-weight:750;font-size:22px;line-height:1.15;font-stretch:110%}
 .v small{display:block;font:400 15px Inter,sans-serif;color:var(--mut);margin-top:4px}
